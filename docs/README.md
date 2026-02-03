@@ -69,29 +69,29 @@ codex-rs (开源核心引擎)
 ## Architecture Sketch
 ```mermaid
 flowchart LR
-  subgraph DMG[Codex.dmg]
-    APP[Codex.app]
+  subgraph DMG["Codex.dmg"]
+    APP["Codex.app"]
   end
 
-  subgraph Electron[Electron Desktop App]
-    MAIN[Main process (.vite/build/main.js)]
-    PRELOAD[Preload (.vite/build/preload.js)]
-    UI[Renderer UI (webview/assets/index-*.js)]
-    WORKER[Node worker (.vite/build/worker.js)]
+  subgraph Electron["Electron Desktop App"]
+    MAIN["Main process<br/>.vite/build/main.js"]
+    PRELOAD["Preload<br/>.vite/build/preload.js"]
+    UI["Renderer UI<br/>webview/assets/index-*.js"]
+    WORKER["Node worker<br/>.vite/build/worker.js"]
     MAIN --> WORKER
     MAIN --> PRELOAD --> UI
     UI --> PRELOAD --> MAIN
   end
 
-  subgraph Backend[Local/Remote Backend]
-    AS[codex app-server (JSONL over stdio)]
+  subgraph Backend["Local/Remote Backend"]
+    AS["codex app-server<br/>JSONL over stdio"]
   end
 
   APP --> MAIN
-  MAIN -->|spawn stdio| AS
-  MAIN -->|spawn over ssh stdio| AS
-  AS -->|https| OPENAI[(chatgpt.com / api)]
-  UI -->|https (feature flags)| AB[(ab.chatgpt.com)]
+  MAIN -->|"spawn stdio"| AS
+  MAIN -->|"spawn over ssh"| AS
+  AS -->|"https"| OPENAI[("chatgpt.com/api")]
+  UI -->|"https"| AB[("ab.chatgpt.com")]
 ```
 
 ## Reading Order
